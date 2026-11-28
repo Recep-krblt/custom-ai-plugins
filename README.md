@@ -12,7 +12,7 @@ Antigravity için hazırlanmış özel eklenti (plugin) koleksiyonudur. Çekirde
 
 | Eklenti (`dir`) | İçerik | Lisans | Kaynak / Not |
 | :--- | :--- | :--- | :--- |
-| [`expert-roles`](expert-roles/plugin.json) | **4 Uzman Rol (`v1.1.0`):** `principal-architect` (`audit_repo_layout.py` & `audit_hardcoded.py`), `security-auditor` (`--strict` XSS & eksik test kapısı), `perf-simplifier` (seam/kiracı korumalı) + `design-architect` (`1440px`/`375px` & canlı DOM/LCP)<br>**Orkestrasyon & Hakemlik:** Ölçeklenebilir `/denetle` (`/denetle tam`), çelişki önceliği (`Güvenlik > Seam > Hız > Stil`) + `rules/AGENTS.md`<br>**4 Trail of Bits Skilli:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | Roller ve tetikçiler özgün; paket `CC-BY-SA-4.0` uyumlu ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Trail of Bits (`trailofbits/skills`) Antigravity uyarlaması + özel rol tanımları |
+| [`expert-roles`](expert-roles/plugin.json) | **4 Uzman Rol (`v1.2.0`):** `principal-architect` (`audit_repo_layout.py` & `audit_hardcoded.py`), `security-auditor` (`--strict` XSS & eksik test kapısı), `perf-simplifier` (seam/kiracı korumalı) + `design-architect` (`1440px`/`375px` & canlı DOM/LCP)<br>**Orkestrasyon & Cerrahi Onarım:** Ölçeklenebilir `/denetle` (`/denetle tam`, `Güvenlik > Seam > Hız > Stil` hakemliği) + **`/cerrah`** (FP-Check, ikiz tarama, `RED→GREEN` test ve kör geri-denetim) + `rules/AGENTS.md`<br>**4 Trail of Bits Skilli:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | Roller ve tetikçiler özgün; paket `CC-BY-SA-4.0` uyumlu ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Trail of Bits (`trailofbits/skills`) Antigravity uyarlaması + özel rol tanımları |
 | [`open-design-contracts`](open-design-contracts/plugin.json) | `reference-design-contract` yeteneği (`DESIGN.md` 9 bölümlü sözleşme, kontrol listesi, `cal` & `clean` token şablonları) | `Apache-2.0` ([LICENSE.Apache-2.0](open-design-contracts/LICENSE.Apache-2.0)) | `nexu-io/open-design` hafif yerel demeti |
 
 ---
@@ -21,7 +21,7 @@ Antigravity için hazırlanmış özel eklenti (plugin) koleksiyonudur. Çekirde
 
 | Plugin | Components | License | Attribution |
 | :--- | :--- | :--- | :--- |
-| [`expert-roles`](expert-roles/plugin.json) | **4 Subagent Roles (`v1.1.0`):** `principal-architect`, `security-auditor` (XSS scanner + missing-test gate), `perf-simplifier` (seam/tenant-safe), `design-architect` (`1440px`/`375px` + live DOM/LCP)<br>**Adaptive Arbiter:** `/denetle` scaling + cross-role conflict resolution + `rules/AGENTS.md`<br>**4 Hardening Skills:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | `CC-BY-SA-4.0` ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Roles authored for Antigravity; security/language skills adapted from `trailofbits/skills` |
+| [`expert-roles`](expert-roles/plugin.json) | **4 Subagent Roles (`v1.2.0`):** `principal-architect`, `security-auditor` (XSS scanner + missing-test gate), `perf-simplifier` (seam/tenant-safe), `design-architect` (`1440px`/`375px` + live DOM/LCP)<br>**Arbiter & Fixer:** Adaptive `/denetle` scaling + conflict resolution, **`/cerrah`** closed-loop remediation (FP-check, variant sweep, RED→GREEN TDD, blind re-audit), and `rules/AGENTS.md`<br>**4 Hardening Skills:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | `CC-BY-SA-4.0` ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Roles authored for Antigravity; security/language skills adapted from `trailofbits/skills` |
 | [`open-design-contracts`](open-design-contracts/plugin.json) | `reference-design-contract` skill (`DESIGN.md` contract workflow, `checklist.md`, `cal` / `clean` presets) | `Apache-2.0` ([LICENSE.Apache-2.0](open-design-contracts/LICENSE.Apache-2.0)) | Curated from `nexu-io/open-design` |
 
 ---
@@ -40,7 +40,7 @@ Antigravity için hazırlanmış özel eklenti (plugin) koleksiyonudur. Çekirde
      --plugin ~/.gemini/config/plugins/open-design-contracts \
      --check-plugins-root ~/.gemini/config/plugins
    ```
-4. Yeni bir sohbet açın veya uygulamayı yeniden başlatın; ardından **`/denetle`** komutu veya doğal Türkçe niyet ifadeleriyle (*"güvenliğe bak"*, *"mimariyi incele"*, *"sadeleştir/hızlandır"*, *"tasarımı kontrol et"*) rolleri çağırabilirsiniz.
+4. Yeni bir sohbet açın veya uygulamayı yeniden başlatın; ardından **`/denetle`** (teşhis), **`/cerrah`** (kapalı-devre cerrahi onarım) veya doğal Türkçe niyet ifadeleriyle (*"güvenliğe bak"*, *"mimariyi incele"*, *"bulguları onar"*) rolleri çağırabilirsiniz.
 
 ---
 

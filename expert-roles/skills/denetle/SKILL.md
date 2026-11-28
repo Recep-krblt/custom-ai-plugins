@@ -31,3 +31,4 @@ When combining outputs from 2+ roles, **never dump raw concatenated walls of tex
    - **Top 3 Surgical Actions:** Highest-impact, conflict-free fixes to execute first.
    - **Deduplicated Findings (`P0` → `P3`):** Each with `file#Lx-Ly`, rationale, minimal diff, and `Missing Test / Verification` note.
    - **Inspection Scope & Skipped Areas:** 1–2 lines stating exact files/viewports/tests verified.
+   - **Next-Step Handoff:** When the user asks to apply fixes, invoke `/cerrah` for FP-checked surgical patches, regression tests, and blind re-audit.

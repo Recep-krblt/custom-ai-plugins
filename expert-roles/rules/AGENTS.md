@@ -8,3 +8,4 @@ Route plain Turkish review requests to `expert-roles` subagents (`invoke_subagen
 - **Arayüz / Tasarım / Mobil & Masaüstü / WCAG / `DESIGN.md`** -> `design-architect` (`1440px` + `375px`, sunucu açıksa canlı DOM/LCP kanıtıyla)
 - **Ölçekleme & Hakemlik:** Küçük diff'te (`<50` satır) yalnız ilgili 1–2 rolü, büyük iş veya `"tam denetim / hepsi baksın"` isteğinde tüm uygun rolleri paralel çalıştır; çakışmalarda `Güvenlik > Mimari Seam > Performans/Kısalık > Görsel Stil` sırasıyla tekilleştirip en üste **İlk 3 Cerrahi Aksiyon** yaz.
 - **"Dal kapanış / PR öncesi / Merge öncesi kontrol"** -> Önce tam test paketini çalıştır (`devops-git-cicd`), yeşilse ilgili rolleri paralel denetlet.
+- **"Cerrah / Bulguları düzelt / Cerrahi onar"** -> `/cerrah` kapalı-devre akışını çalıştır (`FP-Check` + ikiz tarama + `RED→GREEN` test + derleyici/test kapısı + ilgili denetçi rol ile kör `ADDRESSED` onayı; max 3 tur, mevcut testleri zayıflatma yasağı).
