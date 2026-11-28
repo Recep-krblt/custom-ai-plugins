@@ -1,11 +1,10 @@
 # Expert Roles Intent Triggers
 
-Route plain Turkish review requests directly to `expert-roles` subagents via `invoke_subagent` so the user never needs to remember English role names:
+Route plain Turkish review requests to `expert-roles` subagents (`invoke_subagent`) using `/denetle` scaling and conflict rules without requiring English role names:
 
-- **Mimari / Dosya & Klasör Yapısı / Veritabanı Şeması / Refactor Denetimi** -> `principal-architect` (önce salt-okunur teşhis + `git mv` / referans raporu üretir, onay sonrası güvenle uygulanır)
-- **Güvenlik / Zafiyet / Diff & PR Risk İncelemesi** -> `security-auditor`
-- **Hız / Performans / N+1 / Bellek / Kod Sadeleştirme** -> `perf-simplifier`
-- **Arayüz / Tasarım / WCAG / `DESIGN.md` / Görsel Denetim** -> `design-architect`
-- **"Uzman kontrolü" / "Ekip denetlesin" / "Hepsi baksın"** -> Launch relevant roles in parallel (`principal-architect` + `security-auditor` + `perf-simplifier`, adding `design-architect` when UI files are involved).
-- **"Dal kapanış / PR öncesi / Merge öncesi kontrol"** -> Run the full test suite first (`devops-git-cicd`), then dispatch `security-auditor` and relevant roles before merging.
-- On `"hangi roller var"` or unclear scope, briefly list these 4 roles in plain Turkish (`Mimar`, `Güvenlikçi`, `Hız & Sadeleştirici`, `Tasarımcı`) or use `/denetle`.
+- **Mimari / Dosya & Klasör Yapısı / Veritabanı Şeması / Refactor Denetimi** -> `principal-architect` (önce salt-okunur `audit_repo_layout.py` + `git mv` raporu üretir, onay sonrası uygulanır)
+- **Güvenlik / Zafiyet / XSS & Şablon / Diff Risk İncelemesi** -> `security-auditor` (`audit_hardcoded.py --strict` + eksik güvenlik testi notu dahil)
+- **Hız / Performans / N+1 / Bellek / Kod Sadeleştirme** -> `perf-simplifier` (korunan seam ve kiracı izolasyonuna dokunmadan)
+- **Arayüz / Tasarım / Mobil & Masaüstü / WCAG / `DESIGN.md`** -> `design-architect` (`1440px` + `375px`, sunucu açıksa canlı DOM/LCP kanıtıyla)
+- **Ölçekleme & Hakemlik:** Küçük diff'te (`<50` satır) yalnız ilgili 1–2 rolü, büyük iş veya `"tam denetim / hepsi baksın"` isteğinde tüm uygun rolleri paralel çalıştır; çakışmalarda `Güvenlik > Mimari Seam > Performans/Kısalık > Görsel Stil` sırasıyla tekilleştirip en üste **İlk 3 Cerrahi Aksiyon** yaz.
+- **"Dal kapanış / PR öncesi / Merge öncesi kontrol"** -> Önce tam test paketini çalıştır (`devops-git-cicd`), yeşilse ilgili rolleri paralel denetlet.

@@ -12,7 +12,7 @@ Antigravity için hazırlanmış özel eklenti (plugin) koleksiyonudur. Çekirde
 
 | Eklenti (`dir`) | İçerik | Lisans | Kaynak / Not |
 | :--- | :--- | :--- | :--- |
-| [`expert-roles`](expert-roles/plugin.json) | **4 Uzman Rol:** `principal-architect`, `security-auditor`, `perf-simplifier` (salt-okunur) + `design-architect` (`DESIGN.md` & a11y/LCP)<br>**Tetik Katmanı:** `/denetle` komutu + `rules/AGENTS.md` Türkçe niyet yönlendiricisi<br>**4 Trail of Bits Skilli:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | Roller ve tetikçiler özgün; paket `CC-BY-SA-4.0` uyumlu ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Trail of Bits (`trailofbits/skills`) Antigravity uyarlaması + özel rol tanımları |
+| [`expert-roles`](expert-roles/plugin.json) | **4 Uzman Rol (`v1.1.0`):** `principal-architect` (`audit_repo_layout.py` & `audit_hardcoded.py`), `security-auditor` (`--strict` XSS & eksik test kapısı), `perf-simplifier` (seam/kiracı korumalı) + `design-architect` (`1440px`/`375px` & canlı DOM/LCP)<br>**Orkestrasyon & Hakemlik:** Ölçeklenebilir `/denetle` (`/denetle tam`), çelişki önceliği (`Güvenlik > Seam > Hız > Stil`) + `rules/AGENTS.md`<br>**4 Trail of Bits Skilli:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | Roller ve tetikçiler özgün; paket `CC-BY-SA-4.0` uyumlu ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Trail of Bits (`trailofbits/skills`) Antigravity uyarlaması + özel rol tanımları |
 | [`open-design-contracts`](open-design-contracts/plugin.json) | `reference-design-contract` yeteneği (`DESIGN.md` 9 bölümlü sözleşme, kontrol listesi, `cal` & `clean` token şablonları) | `Apache-2.0` ([LICENSE.Apache-2.0](open-design-contracts/LICENSE.Apache-2.0)) | `nexu-io/open-design` hafif yerel demeti |
 
 ---
@@ -21,7 +21,7 @@ Antigravity için hazırlanmış özel eklenti (plugin) koleksiyonudur. Çekirde
 
 | Plugin | Components | License | Attribution |
 | :--- | :--- | :--- | :--- |
-| [`expert-roles`](expert-roles/plugin.json) | **4 Subagent Roles:** `principal-architect`, `security-auditor`, `perf-simplifier`, `design-architect`<br>**Dispatch Layer:** `/denetle` skill + `rules/AGENTS.md` natural-language router<br>**4 Hardening Skills:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | `CC-BY-SA-4.0` ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Roles authored for Antigravity; security/language skills adapted from `trailofbits/skills` |
+| [`expert-roles`](expert-roles/plugin.json) | **4 Subagent Roles (`v1.1.0`):** `principal-architect`, `security-auditor` (XSS scanner + missing-test gate), `perf-simplifier` (seam/tenant-safe), `design-architect` (`1440px`/`375px` + live DOM/LCP)<br>**Adaptive Arbiter:** `/denetle` scaling + cross-role conflict resolution + `rules/AGENTS.md`<br>**4 Hardening Skills:** `modern-cpp`, `modern-python`, `sharp-edges`, `differential-review` | `CC-BY-SA-4.0` ([LICENSE.CC-BY-SA-4.0](expert-roles/LICENSE.CC-BY-SA-4.0)) | Roles authored for Antigravity; security/language skills adapted from `trailofbits/skills` |
 | [`open-design-contracts`](open-design-contracts/plugin.json) | `reference-design-contract` skill (`DESIGN.md` contract workflow, `checklist.md`, `cal` / `clean` presets) | `Apache-2.0` ([LICENSE.Apache-2.0](open-design-contracts/LICENSE.Apache-2.0)) | Curated from `nexu-io/open-design` |
 
 ---
