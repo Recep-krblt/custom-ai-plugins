@@ -1,11 +1,11 @@
 ---
 name: denetle
-description: Adaptive multi-role audit dispatcher ("denetle", "uzman", "mimari", "dosya yapısı", "güvenlik", "hız", "tasarım", "tam") with scope scaling, conflict arbitration, and deduplicated reporting.
+description: Adaptive multi-role audit dispatcher ("denetle", "uzman", "mimari", "dosya yapısı", "güvenlik", "hız", "tasarım", "tam") with scope scaling, FP calibration, conflict arbitration, and deduplicated reporting.
 ---
 
 # Expert Roles Orchestrator & Arbiter (`/denetle`)
 
-Route review requests to `expert-roles` subagents via `invoke_subagent`, scaling cost to diff size and resolving cross-role conflicts before presenting results:
+Route review requests to `expert-roles` subagents via `invoke_subagent`, scaling cost to diff size and filtering false positives before presenting results:
 
 | User Intent / Keywords | Subagent (`TypeName`) | Focus |
 | :--- | :--- | :--- |
@@ -21,14 +21,20 @@ Route review requests to `expert-roles` subagents via `invoke_subagent`, scaling
 - **Large Multi-Module Fan-Out (5+ independent packages):** Optionally read the built-in `run-workflow` skill to fan out structured JSON reviews per package and aggregate in Python.
 - **Interactive Fallback:** If no target diff/path is clear, ask via `ask_question`: `1. Uygun olanlar (Otomatik Ölçekli)`, `2. Mimari & Dosya Yapısı`, `3. Güvenlik`, `4. Performans & Sadeleştirme`, `5. UI/UX Tasarım`.
 
-## 2. Cross-Role Conflict Resolution & Synthesis (Coordinator Duty)
-When combining outputs from 2+ roles, **never dump raw concatenated walls of text**:
-1. **Deduplicate Overlapping Citations:** Merge findings touching the same `file#Lx-Ly` into one entry crediting each angle (e.g., `[P0 | Security + Architecture]`).
-2. **Enforce Strict Precedence on Contradictions:**
+## 2. Calibration, Conflict Arbitration & Synthesis (Coordinator Duty)
+When aggregating findings from 1+ roles, **never dump uncalibrated noise or contradictory advice**:
+1. **`P0`/`P1` Devil's Advocate Filter:** Before keeping any finding at `P0` or `P1`, verify all three checks:
+   - *(a)* No upstream caller, middleware, framework escape, or type constraint already neutralizes it;
+   - *(b)* Reachable under the real deployment/threat model (not dead code or trusted local-only config);
+   - *(c)* Complete `file#Lx-Ly` source→sink chain observed in actual code.
+   Demote unproven speculative remarks into a separate bottom **`Low-Confidence / Observations`** section instead of blocking priorities.
+2. **Optional Adversarial Second Opinion:** On disputed high-stakes `CRITICAL / P0` auth, crypto, or breaking schema claims, optionally dispatch one fresh read-only subagent (`TypeName: "research"`) with **only** the finding claim and target code (zero prior discussion narrative) instructed strictly to *falsify* or confirm the exploit/defect path.
+3. **Deduplicate & Arbitrate Contradictions:** Merge findings touching the same `file#Lx-Ly` (e.g., `[P0 | Security + Architecture]`) using strict precedence:
    `Security & Tenant Isolation > Correctness & Protected Seams (2+ adapters) > Performance & Code Brevity > Visual Polish`
    *(Drop any simplification or caching suggestion that `security-auditor` flags for data bleed or `principal-architect` marks as a required seam.)*
-3. **Unified Output Structure:**
+4. **Unified Output Structure:**
    - **Top 3 Surgical Actions:** Highest-impact, conflict-free fixes to execute first.
    - **Deduplicated Findings (`P0` → `P3`):** Each with `file#Lx-Ly`, rationale, minimal diff, and `Missing Test / Verification` note.
+   - **Low-Confidence / Observations:** Unproven theoretical items (omit if empty).
    - **Inspection Scope & Skipped Areas:** 1–2 lines stating exact files/viewports/tests verified.
    - **Next-Step Handoff:** When the user asks to apply fixes, invoke `/cerrah` for FP-checked surgical patches, regression tests, and blind re-audit.
