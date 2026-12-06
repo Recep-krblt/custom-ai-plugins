@@ -2,7 +2,7 @@
   "name": "expert-roles",
   "displayName": "Expert Review Roles & Hardening Skills",
   "description": "Four specialized Antigravity subagent roles (principal-architect, security-auditor, perf-simplifier, design-architect), adaptive /denetle arbiter + /cerrah closed-loop fixer, and CC-BY-SA-4.0 Trail of Bits hardening skills.",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "author": "Curated local bundle (roles + Trail of Bits CC-BY-SA-4.0 skills)",
   "repository": "https://github.com/trailofbits/skills",
   "suggestedPrompts": [
