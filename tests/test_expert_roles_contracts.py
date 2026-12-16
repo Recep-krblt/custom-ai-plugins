@@ -23,7 +23,7 @@ class TestExpertRolesContracts(unittest.TestCase):
         root = expert_roles_dir()
         manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "expert-roles")
-        self.assertEqual(manifest["version"], "1.4.0")
+        self.assertEqual(manifest["version"], "1.4.1")
         self.assertEqual(len(manifest.get("suggestedPrompts", [])), 3)
 
         rules_txt = (root / "rules" / "AGENTS.md").read_text(encoding="utf-8")
@@ -96,13 +96,18 @@ class TestExpertRolesContracts(unittest.TestCase):
         for req in ("checklist.md", "with_server.py", "prefers-reduced-motion"):
             self.assertIn(req, da)
 
-        for req in ("Pre-Flight Once", "15", "CLEAN"):
+        for req in ("Pre-Flight Once", "15", "CLEAN", "Coordinate-First"):
             self.assertIn(req, denetle)
 
         for req in (
             "dirty_before",
+            "Coordinate-First Fast-Path",
+            "±25",
+            "--in",
+            "<=15s",
             "Schema & Migration Guard",
             "--depth 2",
+            "token-and-context-ops/scripts/generate_repo_map.py",
             "run_with_timeout.py",
             "root-cause-tracing.md",
             "defense-in-depth.md",
@@ -111,6 +116,7 @@ class TestExpertRolesContracts(unittest.TestCase):
             "with_server.py",
         ):
             self.assertIn(req, cerrah)
+        self.assertNotIn("`generate_repo_map.py .", cerrah, "cerrah must not invoke bare CWD generate_repo_map.py")
 
     def test_referenced_local_paths_exist_when_config_present(self) -> None:
         config_root = os.environ.get("AGY_CONFIG_ROOT")
